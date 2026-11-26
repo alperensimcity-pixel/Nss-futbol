@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  font-family: system-ui, sans-serif;
+  color: #f1f6e5;
+  background: #101811;
+  --lime: #c9f479;
+  --panel: #1c2b1f;
+  --edge: #3b523b;
+  --muted: #c0d0b7;
+}
+
+button { cursor: pointer; }
+button:disabled { cursor: default; opacity: .66; }
+button:focus-visible, textarea:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+
+.shell {
+  display: flex;
+  flex-direction: column;
+  max-width: 450px;
+  min-height: 100svh;
+  margin-inline: auto;
+  background: #151f16;
+  border-inline: 1px solid #243725;
+}
+
+.content {
+  padding: max(16px, env(safe-area-inset-top)) 14px 14px;
+}
+
+.brand { padding: 6px 2px 16px; }
+.brand-kicker { color: var(--lime); font: 700 .8rem monospace; letter-spacing: .22em; }
+.brand h1 {
+  font: 950 clamp(2.3rem, 10vw, 3.4rem)/1 system-ui, sans-serif;
+  letter-spacing: -.06em;
+  margin-top: 4px;
+  text-shadow: 2px 3px #293d26;
+}
+
+.brand h1 span { color: var(--lime); }
+.home-card { border: 1px solid var(--edge); background: var(--panel); }
+.hero-window { position: relative; height: clamp(148px, 32svh, 255px); overflow: hidden; background: #1d4228; }
+.pitch { image-rendering: pixelated; display: block; }
+.hero-art { width: 100%; height: auto; }
+
+.primary, .secondary {
+  min-height: 44px;
+  padding: 8px 12px;
+  font-weight: 800;
+  border-radius: 3px;
+}
+
+.primary { color: #14200e; background: var(--lime); box-shadow: 0 3px #719341; }
+.primary:active { transform: translateY(2px); box-shadow: 0 1px #719341; }
+.secondary { border: 1px solid var(--edge); background: var(--panel); }
+.hint { color: var(--muted); margin-top: 12px; text-align: center; }
+.career-list { margin-block: 12px 0; }
+.career-list div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--edge);
+  background: #1a271c;
+  font-weight: 600;
+}
+
+.career-list small { color: var(--muted); font-size: .85rem; }
+
+.bottom-nav {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  padding: 8px 14px max(8px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--edge);
+  background: #19271b;
+}
+
+.bottom-nav button { min-height: 44px; font-size: .9rem; font-weight: 750; color: var(--muted); }
+.bottom-nav button[aria-current] { color: var(--lime); background: #2b4029; border-bottom: 2px solid var(--lime); }
+.screen-header { margin-bottom: 8px; }
+.screen-header h1 { font-size: 1.25rem; font-weight: 850; }
+.score { border: 1px solid var(--edge); background: var(--panel); margin-bottom: 8px; }
+.score div { padding: 6px 12px; text-align: center; }
+.score div + div { border-left: 1px solid var(--edge); }
+.score strong { color: var(--lime); margin-left: 6px; font: 800 1.15rem monospace; }
+.match {
+  width: min(100%, max(165px, calc((100svh - 260px) * 2 / 3)));
+  height: auto;
+  align-self: center;
+  outline: 1px solid var(--edge);
+  touch-action: none;
+  user-select: none;
+  cursor: crosshair;
+}
+
+.status { text-align: center; margin-block: 8px; color: var(--lime); min-height: 24px; }
+.shoot-button { align-self: center; }
+.error-screen { gap: 12px; padding: 20px; }
+.error-screen h1 { font-size: 1.5rem; font-weight: 800; }
+.error-screen textarea { background: var(--panel); padding: 8px; border: 1px solid var(--edge); }
