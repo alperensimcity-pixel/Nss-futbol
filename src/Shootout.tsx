@@ -16,10 +16,12 @@ export function Shootout({ onBack }: { onBack: () => void }) {
   const [attempts, setAttempts] = useState(0)
   const [status, setStatus] = useState(ready)
   const [busy, setBusy] = useState(false)
+  const [renderError, setRenderError] = useState<Error | null>(null)
 
   useEffect(() => {
-    const context = canvas.current?.getContext('2d')
-    if (!context) throw new Error('Canvas 2D başlatılamadı.')
+    const canvasContext = canvas.current?.getContext('2d')
+    if (!canvasContext) throw new Error('Canvas 2D başlatılamadı.')
+    const context = canvasContext
 
     let frame = 0
     let restingBall = ballStart
@@ -54,11 +56,19 @@ export function Shootout({ onBack }: { onBack: () => void }) {
         setBusy(false)
         setStatus(ready)
       }
-      drawPitch(context!, ball, keeper, aim.current)
-      frame = requestAnimationFrame(render)
+      drawPitch(context, ball, keeper, aim.current)
     }
 
-    frame = requestAnimationFrame(render)
+    function tick(now: number) {
+      try {
+        render(now)
+        frame = requestAnimationFrame(tick)
+      } catch (error) {
+        setRenderError(error instanceof Error ? error : new Error(String(error)))
+      }
+    }
+
+    frame = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(frame)
   }, [])
 
@@ -90,6 +100,8 @@ export function Shootout({ onBack }: { onBack: () => void }) {
     gesture.current = null
     aim.current = null
   }
+
+  if (renderError) throw renderError
 
   return (
     <>
